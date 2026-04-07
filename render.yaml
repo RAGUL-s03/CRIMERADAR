@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: crimeradar-ai
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --chdir backend app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+    disk:
+      name: crimeradar-data
+      mountPath: /opt/render/project/src
+      sizeGB: 1
